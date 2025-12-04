@@ -1,0 +1,6 @@
+opencv-python
+pytesseract
+google-api-python-client
+pytest
+pytest-mock
+Flask

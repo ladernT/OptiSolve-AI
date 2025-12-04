@@ -1,20 +1,67 @@
-<div align="center">
-<img width="1200" height="475" alt="GHBanner" src="https://github.com/user-attachments/assets/0aa67016-6eaf-458a-adb2-6e31a0763ed6" />
-</div>
+# Aplicación de Búsqueda de Tareas por Imagen
 
-# Run and deploy your AI Studio app
+Esta aplicación web extrae texto de una imagen y realiza una búsqueda en Google con el texto extraído.
 
-This contains everything you need to run your app locally.
+## Requisitos
 
-View your app in AI Studio: https://ai.studio/apps/drive/1bvrbMDYyeQYuG0kTb6V5DueVoAavjM6G
+- Python 3
+- Tesseract OCR
 
-## Run Locally
+## Instalación
 
-**Prerequisites:**  Node.js
+1.  **Clona el repositorio:**
 
+    ```bash
+    git clone <URL_DEL_REPOSITORIO>
+    cd <NOMBRE_DEL_DIRECTORIO>
+    ```
 
-1. Install dependencies:
-   `npm install`
-2. Set the `GEMINI_API_KEY` in [.env.local](.env.local) to your Gemini API key
-3. Run the app:
-   `npm run dev`
+2.  **Crea un entorno virtual:**
+
+    ```bash
+    python3 -m venv venv
+    source venv/bin/activate
+    ```
+
+3.  **Instala las dependencias de Python:**
+
+    ```bash
+    pip install -r requirements.txt
+    ```
+
+4.  **Instala Tesseract OCR:**
+
+    -   **En Debian/Ubuntu:**
+
+        ```bash
+        sudo apt-get install tesseract-ocr
+        ```
+
+    -   **En macOS (usando Homebrew):**
+
+        ```bash
+        brew install tesseract
+        ```
+
+    -   **En Windows:**
+
+        Descarga e instala Tesseract desde [aquí](https://github.com/UB-Mannheim/tesseract/wiki).
+
+## Uso
+
+Para usar la aplicación, necesitas una clave de API de Google y un ID de motor de búsqueda personalizado (CSE).
+
+1.  **Obtén una clave de API de Google y un ID de CSE:**
+
+    -   Sigue las instrucciones en la [documentación de la API de Búsqueda Personalizada](https://developers.google.com/custom-search/v1/overview) para obtener tus credenciales.
+
+2.  **Inicia el servidor:**
+
+    ```bash
+    python app.py
+    ```
+
+3.  **Abre la aplicación en tu navegador:**
+
+    -   Abre tu navegador web y ve a `http://127.0.0.1:5000`.
+    -   Introduce tu clave de API y tu ID de CSE, sube una imagen de tu tarea y haz clic en "Buscar Respuestas".

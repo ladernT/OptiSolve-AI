@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ayudante de Tareas con IA</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+    <div class="container">
+        <h1>Sube una foto de tu tarea</h1>
+        <form id="upload-form" enctype="multipart/form-data">
+            <div class="form-group">
+                <label for="api_key">Clave de API de Google</label>
+                <input type="password" id="api_key" name="api_key" required>
+            </div>
+            <div class="form-group">
+                <label for="cse_id">ID de Motor de Búsqueda (CSE)</label>
+                <input type="password" id="cse_id" name="cse_id" required>
+            </div>
+            <div class="form-group">
+                <label for="image">Archivo de imagen</label>
+                <input type="file" id="image" name="image" accept="image/*" required>
+            </div>
+            <button type="submit">Buscar Respuestas</button>
+        </form>
+        <div id="loading" class="hidden">Procesando...</div>
+        <div id="results-container" class="hidden">
+            <h2>Texto Extraído:</h2>
+            <p id="extracted-text"></p>
+            <h2>Resultados de la Búsqueda:</h2>
+            <div id="search-results"></div>
+        </div>
+    </div>
+    <script src="/static/script.js"></script>
+</body>
+</html>
